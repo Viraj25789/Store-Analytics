@@ -7,7 +7,7 @@ A small Flask + Pandas analytics dashboard that turns a store sales CSV into bus
 - **Total sales:** sum of the Sales column.
 - **Total profit:** sum of the Profit column.
 - **Average profit margin:** total profit divided by total sales.
-- **Average order value:** total sales divided by the number of valid rows/orders.
+- **Average order value:** total sales divided by the number of distinct valid `Order_ID` values.
 - **Top category:** category with the highest total sales.
 - **Best region:** region with the highest total profit.
 - **Latest month sales:** sales in the latest calendar month present in the dataset.
