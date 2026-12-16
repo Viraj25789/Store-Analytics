@@ -86,6 +86,13 @@ class StoreAnalyticsTests(unittest.TestCase):
         response = app.test_client().get("/")
         self.assertEqual(response.status_code, 200)
 
+    def test_average_order_value_groups_multiple_rows_in_one_order(self):
+        df = self.sample_data()
+        df.loc[1, "Order_ID"] = 1
+        kpis = data_handler.get_kpis(df)
+        self.assertEqual(kpis["total_orders"], 2)
+        self.assertEqual(kpis["aov"], 300.0)
+
 
 if __name__ == "__main__":
     unittest.main()
