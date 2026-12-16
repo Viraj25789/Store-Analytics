@@ -89,6 +89,20 @@ Store-Analytics/
 └── requirements.txt
 ```
 
+## Deploy a public demo with Render
+
+The application can be hosted as a read-only dashboard because it reads the included CSV and does not need a user database.
+
+1. Push the repository to GitHub.
+2. Sign in to [Render](https://render.com/) and choose **New → Blueprint**.
+3. Select this repository. Render reads the included `render.yaml` file.
+4. Review the service settings and create the web service.
+5. Wait for the build and deployment to finish, then open the Render URL.
+
+The service uses Gunicorn in production. The included CSV is sample data; do not upload private business data. A public demo URL should be added to this README only after the deployed dashboard has been opened and checked.
+
+To run it on your own computer, follow the local setup above. The Render deployment does not replace local development.
+
 ## Limitations
 
 - The included CSV is a demonstration dataset; results should not be interpreted as real company performance.
