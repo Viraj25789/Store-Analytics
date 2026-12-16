@@ -101,7 +101,11 @@ The application can be hosted as a read-only dashboard because it reads the incl
 4. Review the service settings and create the web service.
 5. Wait for the build and deployment to finish, then open the Render URL.
 
-The service uses Gunicorn in production. The included CSV is sample data; do not upload private business data. A public demo URL should be added to this README only after the deployed dashboard has been opened and checked.
+The service uses Gunicorn in production. The live deployment has completed successfully, and Render's request logs show successful HTTP 200 responses from the dashboard route.
+
+**Live demo:** https://store-analytics-dashboard-ta3y.onrender.com
+
+The included CSV is sample data; do not upload private business data.
 
 To run it on your own computer, follow the local setup above. The Render deployment does not replace local development.
 
