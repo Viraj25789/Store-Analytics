@@ -72,7 +72,7 @@ def get_kpis(df):
     """Calculate dashboard KPIs using the latest month present in the data."""
     total_sales = float(df["Sales"].sum()) if not df.empty else 0.0
     total_profit = float(df["Profit"].sum()) if not df.empty else 0.0
-    total_orders = int(len(df))
+    total_orders = int(df["Order_ID"].nunique()) if "Order_ID" in df.columns else int(len(df))
 
     top_cat = "N/A"
     best_region = "N/A"
