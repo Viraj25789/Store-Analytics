@@ -114,7 +114,7 @@ def get_kpis(df):
         "top_category": top_cat,
         "current_month_sales": round(current_month_sales, 2),
         "latest_month": latest_month,
-        "mom_growth": round(mom_growth, 2),
+        "mom_growth": round(mom_growth, 2) if mom_growth is not None else None,
         "aov": round(aov, 2),
         "best_region": best_region,
     }
