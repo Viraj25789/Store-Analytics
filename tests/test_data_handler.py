@@ -66,6 +66,27 @@ class StoreAnalyticsTests(unittest.TestCase):
         self.assertEqual(empty["best_region"], "N/A")
         self.assertEqual(empty["total_sales"], 0)
 
+    def test_month_growth_is_undefined_when_previous_month_sales_are_zero(self):
+        frame = pd.DataFrame({
+            "Order_ID": [1, 2],
+            "Date": pd.to_datetime(["2025-01-10", "2025-02-10"]),
+            "Category": ["Books", "Books"],
+            "Sub_Category": ["Fiction", "Fiction"],
+            "Region": ["West", "West"],
+            "Sales": [0.0, 100.0],
+            "Quantity": [1, 1],
+            "Profit": [0.0, 20.0],
+        })
+        self.assertIsNone(data_handler.get_kpis(frame)["mom_growth"])
+
+    def test_forecast_never_returns_negative_sales(self):
+        frame = pd.DataFrame({
+            "Date": pd.to_datetime(["2025-01-10", "2025-02-10", "2025-03-10"]),
+            "Sales": [100.0, 50.0, 0.0],
+        })
+        forecast = data_handler.get_sales_forecast(frame)
+        self.assertGreaterEqual(forecast, 0.0)
+
     def test_forecast_handles_sparse_and_single_month_data(self):
         df = self.sample_data()
         forecast = data_handler.get_sales_forecast(df)
