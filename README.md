@@ -1,5 +1,7 @@
 # Store Analytics Dashboard
 
+![Store Analytics tests](https://github.com/Viraj25789/Store-Analytics/actions/workflows/store-analytics-tests.yml/badge.svg)
+
 A small Flask + Pandas analytics dashboard that turns a store sales CSV into business KPIs, monthly trends, regional profit comparisons, category mix, and a simple next-month trend estimate.
 
 ## Dashboard metrics
