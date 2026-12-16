@@ -99,6 +99,9 @@ def get_kpis(df):
                     (current_month_sales - previous_month_sales)
                     / abs(previous_month_sales)
                 ) * 100
+            else:
+                # Percentage growth from a zero baseline is undefined.
+                mom_growth = None
 
     aov = total_sales / total_orders if total_orders else 0.0
     avg_margin = (total_profit / total_sales) * 100 if total_sales != 0 else 0.0
@@ -172,4 +175,5 @@ def get_sales_forecast(df):
     predicted_sales = (slope * len(monthly)) + intercept
     if not np.isfinite(predicted_sales):
         return None
-    return round(float(predicted_sales), 2)
+    # Sales cannot be negative; keep this illustrative estimate in a valid range.
+    return round(max(float(predicted_sales), 0.0), 2)
