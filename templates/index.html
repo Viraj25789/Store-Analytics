@@ -50,7 +50,9 @@
                     <h6 class="card-title text-uppercase mb-1">Latest Month in Data</h6>
                     <h2 class="card-text fw-bold">₹{{ kpis.current_month_sales }}</h2>
                     <small class="fw-bold">
-                        {% if kpis.mom_growth > 0 %}
+                        {% if kpis.mom_growth is none %}
+                            ➖ N/A — previous month had zero sales
+                        {% elif kpis.mom_growth > 0 %}
                             📈 +{{ kpis.mom_growth }}% vs last month
                         {% elif kpis.mom_growth < 0 %}
                             📉 {{ kpis.mom_growth }}% vs last month
